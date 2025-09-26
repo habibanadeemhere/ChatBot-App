@@ -1,39 +1,42 @@
-
+var name = ""; 
 
 function chat() {
-    var input = document.getElementById('input').value;
+    var inputElement = document.getElementById('input');
+    var input = inputElement.value.trim();
     var chat = document.getElementById('chat');
-    var name = "";
 
+    if (!input) return;
 
     chat.innerHTML += 'You: ' + input + '<br>';
 
-    if (input.toLowerCase() == 'hi') {
-        chat.innerHTML += 'Bot: Hello!<br>';
-    }
-    else if (input.toLowerCase() == 'hello') {
-        chat.innerHTML += 'Bot: Hi!<br>';
-    }
+    setTimeout(function () {
+        var response = "";
 
-    else if (input.toLowerCase() == 'how are you?') {
-        chat.innerHTML += 'Bot: I am good! What about you? <br>';
-    }
-    else if (input.toLowerCase() == 'i am good.') {
-        chat.innerHTML += 'Bot: Thats Great! Let me know your name <br>';
-    }
+        if (input.toLowerCase() === 'hi') {
+            response = 'Hello!';
+        } else if (input.toLowerCase() === 'hello') {
+            response = 'Hi!';
+        } else if (input.toLowerCase() === 'how are you?' || input.toLowerCase() === 'how are you') {
+            response = 'I am good! What about you?';
+        } else if (input.toLowerCase() === 'i am good.' || input.toLowerCase() === 'i am fine.') {
+            response = 'That\'s great! Let me know your name';
+        } else if (name === "" && input.toLowerCase().startsWith("my name is")) {
+            name = input.substring(11).trim();
+            response = 'What a good name, ' + name + '!';
+        } else if (input.toLowerCase() === 'bye') {
+            response = 'Goodbye!';
+        } else {
+            response = "I didn't understand.";
+        }
 
-    else if (name === "" && input.toLowerCase().startsWith("my name is")) {
-        name = input.substring(11);
-        chat.innerHTML += 'Bot: What a good name, ' + name + '!<br>';
-    }
+        chat.innerHTML += 'Bot: ' + response + '<br>';
+        chat.scrollTop = chat.scrollHeight; 
+    }, 1000); 
 
-    else if (input.toLowerCase() == 'bye') {
-        chat.innerHTML += 'Bot: Goodbye! <br>';
-    }
-
-    else {
-        chat.innerHTML += "Bot: I didn't understand.<br>";
-    }
-
-    document.getElementById('input').value = '';
+    inputElement.value = '';
 }
+document.getElementById('input').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        chat();
+    }
+});
